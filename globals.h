@@ -72,6 +72,7 @@ Text endSubtitle = {
 
 // Textures
 inline Texture2D key1Texture, key2Texture, key3Texture, key4Texture;
+inline Texture2D background_winter1, background_balalaika1;
 inline Texture2D logotypeTexture;
 
 // Sounds

@@ -14,7 +14,7 @@ void update()
         startTime = std::chrono::steady_clock::now() + std::chrono::milliseconds(trackSpacing);
         break;
     case playingState:
-        for (int key = KEY_ONE; key <= KEY_FOUR; key++) {
+        for (int key = KEY_ONE; key <= KEY_THREE; key++) {
             if (IsKeyPressed(key))
                 registerKeyPress(key);
         }
@@ -42,6 +42,7 @@ void draw()
         drawMenu();
         break;
     case playingState:
+        drawBalalaikaScene();
         drawFretboard();
         drawKeys();
         drawScore();

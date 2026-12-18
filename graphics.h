@@ -58,17 +58,17 @@ inline void drawScore()
 
 inline void drawFretboard()
 {
-    const float xOffset = screenSize.x / 2.0f - 2.0f * keySize;
+    const float xOffset = screenSize.x / 2.0f - 1.5f * keySize;
     const float yLimit = screenSize.y * bridgeOffset;
 
     // TODO
 
-    for (int i = 0; i < 4; ++i) {
+    for (int i = 0; i < 3; ++i) {
         const float stringX = xOffset + i * keySize + keySize * 0.5f;
         DrawLineEx({ stringX, 0 }, { stringX, yLimit }, stringWidth, WHITE);
     }
 
-    DrawLineEx({ xOffset, yLimit }, { xOffset + 4.0f * keySize, yLimit }, stringWidth, WHITE);
+    DrawLineEx({ xOffset - 0.5f * keySize, yLimit }, { xOffset + 3.5f * keySize, yLimit }, stringWidth, WHITE);
 }
 
 inline void drawKeys()
@@ -106,9 +106,38 @@ inline void drawEndScreen()
     };
     drawText(scoreText);
 
-    // TODO
-
     drawText(endSubtitle);
 }
+
+inline void drawBalalaikaScene()
+{
+    DrawTexturePro(
+    background_winter1,
+    {0, 0,
+     (float)background_winter1.width,
+     (float)background_winter1.height},
+    {0, 0, (float)screenSize.x, (float)screenSize.y},
+    {0, 0},
+    0.0f,
+    WHITE
+);
+
+    drawTexture(
+    background_balalaika1,
+    {(screenSize.x - keySize * 3.0f) / 2.0f, 0},
+    {keySize * 3.0f, screenSize.y}
+);
+
+    // DrawTexturePro(
+    //     background_balalaika1,
+    //     {0, 0, (float)background_balalaika1.width, (float)background_balalaika1.height},
+    //     {screenSize.x / 2.0f - 250, 80, 500, 650},
+    //     {0, 0},
+    //     0.0f,
+    //     WHITE
+    // );
+}
+
+
 
 #endif // GRAPHICS_H
